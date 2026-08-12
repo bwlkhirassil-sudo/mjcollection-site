@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin – M&J COLLECTION</title>
+<style>
+:root{--bg:#07070a;--gold:#c9a45c;--ink:#f3ede1;--line:rgba(201,164,92,.25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Arial,sans-serif;padding:0 0 60px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+header h1{font-size:18px;color:var(--gold);margin:0;letter-spacing:.04em}
+#logout{background:none;border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px}
+#logout:hover{border-color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:30px 20px}
+section{margin-bottom:34px;padding:22px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+section h2{font-size:15px;color:var(--gold);margin:0 0 18px;letter-spacing:.04em}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.row.single{grid-template-columns:1fr}
+.field label{display:block;font-size:12px;opacity:.65;margin-bottom:5px}
+.field input,.field textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:14px;font-family:inherit}
+.field textarea{resize:vertical;min-height:44px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.imgrow{display:flex;align-items:center;gap:16px}
+.imgrow img{width:70px;height:70px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#111}
+.prow{display:grid;grid-template-columns:56px 1fr 150px;gap:14px;align-items:center;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.prow img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#111}
+.prow .pname{font-size:13.5px;margin-bottom:6px}
+.prow input[type=file]{font-size:11.5px;color:var(--ink);opacity:.85;max-width:100%}
+.prow input[type=number]{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:14px;font-family:inherit}
+.prow input[type=number]:focus{outline:none;border-color:var(--gold)}
+.prow .pcur{font-size:11px;opacity:.55;margin-top:4px}
+.savebar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:16px 20px;display:flex;align-items:center;gap:14px;justify-content:flex-end}
+#save{background:var(--gold);color:#1a1a1a;border:none;padding:12px 26px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer}
+#save:hover{opacity:.9}
+#save:disabled{opacity:.5;cursor:default}
+#status{font-size:13px;opacity:.8}
+#status.ok{color:#8fd19e}
+#status.err{color:#e07a7a}
+a.viewsite{color:var(--gold);font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h1>M&J COLLECTION – لوحة التحكم</h1>
+<div style="display:flex;gap:16px;align-items:center">
+<a class="viewsite" href="/" target="_blank">معاينة الموقع →</a>
+<button id="logout">خروج</button>
+</div>
+</header>
+<main>
+
+<section>
+<h2>الهوية التجارية / Brand</h2>
+<div class="row">
+<div class="field"><label>الاسم (عربي)</label><input data-path="brand.ar"></div>
+<div class="field"><label>Nom (Français)</label><input data-path="brand.fr"></div>
+<div class="field"><label>Name (English)</label><input data-path="brand.en"></div>
+</div>
+<div class="row single">
+<div class="field"><label>الاسم بالحروف اللاتينية (Latin)</label><input data-path="latin"></div>
+</div>
+<div class="row">
+<div class="field"><label>الوصف (عربي)</label><input data-path="tag.ar"></div>
+<div class="field"><label>Slogan (Français)</label><input data-path="tag.fr"></div>
+<div class="field"><label>Tagline (English)</label><input data-path="tag.en"></div>
+</div>
+</section>
+
+<section>
+<h2>معلومات الاتصال / Contact</h2>
+<div class="row">
+<div class="field"><label>رقم الهاتف / Phone</label><input data-path="phone" placeholder="+213 6xx xx xx xx"></div>
+<div class="field"><label>WhatsApp (أرقام فقط: 213...)</label><input data-path="whatsapp" placeholder="213661234567"></div>
+<div class="field"><label>Email</label><input data-path="mail" placeholder="example@email.com"></div>
+</div>
+</section>
+
+<section>
+<h2>وسائل الاتصال الاجتماعي / Social links</h2>
+<div class="row">
+<div class="field"><label>Instagram</label><input data-path="insta" placeholder="https://instagram.com/..."></div>
+<div class="field"><label>Facebook</label><input data-path="facebook" placeholder="https://facebook.com/..."></div>
+<div class="field"><label>TikTok</label><input data-path="tiktok" placeholder="https://tiktok.com/@..."></div>
+</div>
+</section>
+
+<section>
+<h2>العنوان والأوقات / Address &amp; Hours</h2>
+<div class="row">
+<div class="field"><label>العنوان (عربي)</label><textarea data-path="addr.ar"></textarea></div>
+<div class="field"><label>Adresse (Français)</label><textarea data-path="addr.fr"></textarea></div>
+<div class="field"><label>Address (English)</label><textarea data-path="addr.en"></textarea></div>
+</div>
+<div class="row">
+<div class="field"><label>أوقات العمل (عربي)</label><textarea data-path="hours.ar"></textarea></div>
+<div class="field"><label>Horaires (Français)</label><textarea data-path="hours.fr"></textarea></div>
+<div class="field"><label>Hours (English)</label><textarea data-path="hours.en"></textarea></div>
+</div>
+</section>
+
+<section>
+<h2>المنتجات والأسعار / Produits &amp; Prix</h2>
+<p style="font-size:12px;opacity:.6;margin:-4px 0 18px">عدّلي سعر كل قطعة، وأضيفي صورة حقيقية لتستبدل الصورة الافتراضية. إذا تركتِ حقل الصورة فارغاً تبقى القطعة بصورتها الحالية.</p>
+<div class="prow" data-pid="lyali"><img class="pprev" data-pimg="lyali" src="" alt=""><div><div class="pname">قفطان ليالي / Caftan Lyali</div><input type="file" accept="image/*" data-pfile="lyali"><div class="pcur" data-pcur="lyali"></div></div><div class="field"><label>السعر (دج) / Prix (DA)</label><input type="number" min="0" step="500" data-path="products.lyali.price" data-numeric="1"></div></div>
+<div class="prow" data-pid="zomorod"><img class="pprev" data-pimg="zomorod" src="" alt=""><div><div class="pname">قفطان زمرد / Caftan Zomorod</div><input type="file" accept="image/*" data-pfile="zomorod"><div class="pcur" data-pcur="zomorod"></div></div><div class="field"><label>السعر (دج) / Prix (DA)</label><input type="number" min="0" step="500" data-path="products.zomorod.price" data-numeric="1"></div></div>
+<div class="prow" data-pid="loulou"><img class="pprev" data-pimg="loulou" src="" alt=""><div><div class="pname">قفطان لؤلؤة / Caftan Loulou</div><input type="file" accept="image/*" data-pfile="loulou"><div class="pcur" data-pcur="loulou"></div></div><div class="field"><label>السعر (دج) / Prix (DA)</label><input type="number" min="0" step="500" data-path="products.loulou.price" data-numeric="1"></div></div>
+<div class="prow" data-pid="sultana"><img class="pprev" data-pimg="sultana" src="" alt=""><div><div class="pname">قفطان سلطانة / Caftan Sultana</div><input type="file" accept="image/*" data-pfile="sultana"><div class="pcur" data-pcur="sultana"></div></div><div class="field"><label>السعر (دج) / Prix (DA)</label><input type="number" min="0" step="500" data-path="products.sultana.price" data-numeric="1"></div></div>
+<div class="prow" data-pid="najma"><img class="pprev" data-pimg="najma" src="" alt=""><div><div class="pname">تكشيطة نجمة / Takchita Najma</div><input type="file" accept="image/*" data-pfile="najma"><div class="pcur" data-pcur="najma"></div></div><div class="field"><label>السعر (دج) / Prix (DA)</label><input type="number" min="0" step="500" data-path="products.najma.price" data-numeric="1"></div></div>
+<div class="prow" data-pid="fajr"><img class="pprev" data-pimg="fajr" src="" alt=""><div><div class="pname">قفطان حرير الفجر / Dawn Silk Caftan</div><input type="file" accept="image/*" data-pfile="fajr"><div class="pcur" data-pcur="fajr"></div></div><div class="field"><label>السعر (دج) / Prix (DA)</label><input type="number" min="0" step="500" data-path="products.fajr.price" data-numeric="1"></div></div>
+<div class="prow" data-pid="sarmad"><img class="pprev" data-pimg="sarmad" src="" alt=""><div><div class="pname">عباية سرمد / Abaya Sarmad</div><input type="file" accept="image/*" data-pfile="sarmad"><div class="pcur" data-pcur="sarmad"></div></div><div class="field"><label>السعر (دج) / Prix (DA)</label><input type="number" min="0" step="500" data-path="products.sarmad.price" data-numeric="1"></div></div>
+<div class="prow" data-pid="andalus"><img class="pprev" data-pimg="andalus" src="" alt=""><div><div class="pname">جلابة أندلس / Djellaba Andalous</div><input type="file" accept="image/*" data-pfile="andalus"><div class="pcur" data-pcur="andalus"></div></div><div class="field"><label>السعر (دج) / Prix (DA)</label><input type="number" min="0" step="500" data-path="products.andalus.price" data-numeric="1"></div></div>
+</section>
+
+<section>
+<h2>الصور / Images</h2>
+<div class="imgrow" style="margin-bottom:16px">
+<img id="heroPreview" src="" alt="">
+<div style="flex:1">
+<label style="display:block;font-size:12px;opacity:.65;margin-bottom:5px">صورة الواجهة الرئيسية / Hero image</label>
+<input type="file" id="heroFile" accept="image/*">
+</div>
+</div>
+<div class="imgrow">
+<img id="logoPreview" src="" alt="">
+<div style="flex:1">
+<label style="display:block;font-size:12px;opacity:.65;margin-bottom:5px">الشعار / أيقونة الموقع / Logo &amp; favicon</label>
+<input type="file" id="logoFile" accept="image/*">
+</div>
+</div>
+</section>
+
+</main>
+<div class="savebar">
+<span id="status"></span>
+<button id="save">حفظ التعديلات / Save Changes</button>
+</div>
+
+<script>
+var state = {};
+
+function getPath(obj, p) {
+  return p.split('.').reduce(function(o,k){ return (o||{})[k]; }, obj);
+}
+function setPath(obj, p, val) {
+  var parts = p.split('.');
+  var cur = obj;
+  for (var i=0;i<parts.length-1;i++){
+    if (typeof cur[parts[i]] !== 'object' || cur[parts[i]] === null) cur[parts[i]] = {};
+    cur = cur[parts[i]];
+  }
+  cur[parts[parts.length-1]] = val;
+}
+
+function fillForm() {
+  document.querySelectorAll('[data-path]').forEach(function(el){
+    var v = getPath(state, el.getAttribute('data-path'));
+    el.value = v == null ? '' : v;
+  });
+  document.getElementById('heroPreview').src = state.heroImage || svgPlaceholder();
+  document.getElementById('logoPreview').src = state.logoImage || svgPlaceholder();
+  document.querySelectorAll('[data-pimg]').forEach(function(el){
+    var pid = el.getAttribute('data-pimg');
+    var img = (state.products && state.products[pid] && state.products[pid].image) || null;
+    el.src = img || svgPlaceholder();
+  });
+  document.querySelectorAll('[data-pcur]').forEach(function(el){
+    var pid = el.getAttribute('data-pcur');
+    var img = (state.products && state.products[pid] && state.products[pid].image) || null;
+    el.textContent = img ? 'صورة مخصّصة محفوظة ✓ / Photo personnalisée' : 'الصورة الافتراضية الحالية / Photo par défaut';
+  });
+}
+function svgPlaceholder(){
+  return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70"><rect width="70" height="70" fill="%23111"/></svg>');
+}
+
+function loadContent() {
+  fetch('/api/admin/content').then(function(r){
+    if (r.status === 401) { window.location.href = '/admin/login'; return; }
+    return r.json();
+  }).then(function(data){
+    if (!data) return;
+    state = data;
+    fillForm();
+  });
+}
+
+document.querySelectorAll('[data-path]').forEach(function(el){
+  el.addEventListener('input', function(){
+    var val = el.value;
+    if (el.getAttribute('data-numeric') === '1') {
+      val = val === '' ? 0 : Number(val);
+      if (isNaN(val)) val = 0;
+    }
+    setPath(state, el.getAttribute('data-path'), val);
+  });
+});
+
+document.querySelectorAll('[data-pfile]').forEach(function(el){
+  el.addEventListener('change', function(e){
+    var pid = el.getAttribute('data-pfile');
+    var f = e.target.files[0];
+    if (!f) return;
+    fileToDataUrl(f, function(dataUrl){
+      if (!state.products) state.products = {};
+      if (!state.products[pid]) state.products[pid] = {};
+      state.products[pid].image = dataUrl;
+      var prev = document.querySelector('[data-pimg="'+pid+'"]');
+      if (prev) prev.src = dataUrl;
+      var cur = document.querySelector('[data-pcur="'+pid+'"]');
+      if (cur) cur.textContent = 'صورة مخصّصة جديدة (اضغطي حفظ) / Nouvelle photo (cliquez Enregistrer)';
+    });
+  });
+});
+
+function fileToDataUrl(file, cb) {
+  var reader = new FileReader();
+  reader.onload = function(){ cb(reader.result); };
+  reader.readAsDataURL(file);
+}
+
+document.getElementById('heroFile').addEventListener('change', function(e){
+  var f = e.target.files[0];
+  if (!f) return;
+  fileToDataUrl(f, function(dataUrl){
+    state.heroImage = dataUrl;
+    document.getElementById('heroPreview').src = dataUrl;
+  });
+});
+document.getElementById('logoFile').addEventListener('change', function(e){
+  var f = e.target.files[0];
+  if (!f) return;
+  fileToDataUrl(f, function(dataUrl){
+    state.logoImage = dataUrl;
+    document.getElementById('logoPreview').src = dataUrl;
+  });
+});
+
+document.getElementById('save').addEventListener('click', function(){
+  var btn = this;
+  var status = document.getElementById('status');
+  btn.disabled = true;
+  status.className = '';
+  status.textContent = 'جارٍ الحفظ...';
+  fetch('/api/admin/content', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(state)
+  }).then(function(r){
+    if (r.status === 401) { window.location.href = '/admin/login'; return; }
+    return r.json().then(function(d){ return {status:r.status, data:d}; });
+  }).then(function(res){
+    btn.disabled = false;
+    if (!res) return;
+    if (res.status === 200) {
+      status.className = 'ok';
+      status.textContent = 'تم الحفظ بنجاح — التعديلات موجودة الآن في الموقع العام.';
+      state = res.data.content;
+      fillForm();
+    } else {
+      status.className = 'err';
+      status.textContent = res.data.error || 'حدث خطأ أثناء الحفظ';
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    status.className = 'err';
+    status.textContent = 'خطأ في الاتصال بالخادم';
+  });
+});
+
+document.getElementById('logout').addEventListener('click', function(){
+  fetch('/api/admin/logout', {method:'POST'}).then(function(){ window.location.href='/admin/login'; });
+});
+
+loadContent();
+</script>
+</body>
+</html>

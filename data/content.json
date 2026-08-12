@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "ar": "M&J COLLECTION",
+    "fr": "M&J COLLECTION",
+    "en": "M&J COLLECTION"
+  },
+  "latin": "M&J COLLECTION",
+  "tag": {
+    "ar": "دار قفاطن فاخرة · الجزائر",
+    "fr": "Maison de caftans de luxe · Alger",
+    "en": "Luxury Caftan Atelier · Algiers"
+  },
+  "phone": "+213 661 23 45 67",
+  "whatsapp": "213661234567",
+  "mail": "atelier@mjcollection.dz",
+  "insta": "https://www.instagram.com/zinette_collection?igsh=MWk5OGtwdWFzZTJhcg==",
+  "facebook": "https://www.facebook.com/share/1BqwsHhcp1/?mibextid=wwXIfr",
+  "tiktok": "https://www.tiktok.com/@thesisters046?_r=1&_t=ZS-98m4y7BI4eK",
+  "addr": {
+    "ar": "12 شارع ديدوش مراد، الجزائر الوسطى",
+    "fr": "12 rue Didouche Mourad, Alger-Centre",
+    "en": "12 Didouche Mourad St, Algiers"
+  },
+  "hours": {
+    "ar": "الأحد – الخميس · 10:00 – 19:00 (بموعد مسبق)",
+    "fr": "Dimanche – Jeudi · 10h – 19h (sur rendez-vous)",
+    "en": "Sunday – Thursday · 10:00 – 19:00 (by appointment)"
+  },
+  "heroImage": null,
+  "logoImage": null,
+  "products": {
+    "lyali": {
+      "price": 78000,
+      "image": null
+    },
+    "zomorod": {
+      "price": 92000,
+      "image": null
+    },
+    "loulou": {
+      "price": 115000,
+      "image": null
+    },
+    "sultana": {
+      "price": 168000,
+      "image": null
+    },
+    "najma": {
+      "price": 134000,
+      "image": null
+    },
+    "fajr": {
+      "price": 88000,
+      "image": null
+    },
+    "sarmad": {
+      "price": 46500,
+      "image": null
+    },
+    "andalus": {
+      "price": 64000,
+      "image": null
+    }
+  }
+}

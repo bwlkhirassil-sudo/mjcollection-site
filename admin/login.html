@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Login – M&J COLLECTION</title>
+<style>
+:root{--bg:#07070a;--gold:#c9a45c;--ink:#f3ede1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
+.card{width:100%;max-width:380px;padding:36px 30px;border:1px solid rgba(201,164,92,.25);border-radius:14px;background:rgba(255,255,255,.02)}
+h1{font-size:20px;margin:0 0 6px;color:var(--gold);text-align:center;letter-spacing:.05em}
+p.sub{text-align:center;opacity:.6;font-size:13px;margin:0 0 24px}
+label{display:block;font-size:13px;margin-bottom:6px;opacity:.8}
+input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid rgba(201,164,92,.3);background:rgba(255,255,255,.04);color:var(--ink);font-size:15px;margin-bottom:16px}
+input:focus{outline:none;border-color:var(--gold)}
+button{width:100%;padding:12px;border:none;border-radius:8px;background:var(--gold);color:#1a1a1a;font-weight:600;font-size:15px;cursor:pointer}
+button:hover{opacity:.9}
+#err{color:#e07a7a;font-size:13px;text-align:center;min-height:18px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<form class="card" id="f">
+<h1>M&J COLLECTION</h1>
+<p class="sub">لوحة تحكم الموقع – دخول خاص</p>
+<div id="err"></div>
+<label for="pw">كلمة المرور / Password</label>
+<input id="pw" type="password" autocomplete="current-password" required>
+<button type="submit">دخول / Login</button>
+</form>
+<script>
+var f=document.getElementById('f');
+var err=document.getElementById('err');
+f.addEventListener('submit', function(e){
+  e.preventDefault();
+  err.textContent='';
+  var pw=document.getElementById('pw').value;
+  fetch('/api/admin/login', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({password: pw})
+  }).then(function(r){ return r.json().then(function(d){ return {status:r.status, data:d}; }); })
+  .then(function(res){
+    if(res.status===200){ window.location.href='/admin'; }
+    else { err.textContent = res.data.error || 'خطأ في تسجيل الدخول'; }
+  }).catch(function(){ err.textContent='خطأ في الاتصال بالخادم'; });
+});
+</script>
+</body>
+</html>
